@@ -1,0 +1,98 @@
+# ============================================================
+# Business Lead Scraper — Configuration
+# Edit this file to control what gets scraped and filtered.
+# ============================================================
+
+search:
+  # Trade / business types to search for
+  business_types:
+    - plumber
+    - electrician
+    - general contractor
+    - carpenter
+    - roofer
+    - HVAC
+    - painter
+
+  # Target cities/regions — SE England
+  # 7 types × 3 locations = 21 queries × 5 results ≈ 100 businesses
+  locations:
+    - "Brighton, England"
+    - "Surrey, England"
+    - "Kent, England"
+
+  # Google Maps: max cards per query (keep low to stay near 100 total)
+  max_results_per_query: 5
+
+  # Yellow Pages: maximum pages to scrape per query (20 results/page)
+  max_pages_per_query: 3
+
+
+# ============================================================
+# Filter thresholds — who counts as a "qualified lead"
+# ============================================================
+filters:
+  # Flag businesses with fewer reviews than this
+  min_reviews_threshold: 20
+
+  # Skip businesses with more reviews than this (null = no cap)
+  max_reviews: null
+
+  # Flag businesses with a rating below this value
+  max_rating: 4.0
+
+  # Include businesses with no website at all (great for cold outreach)
+  include_no_website: true
+
+  # Include businesses whose website scores below the outdated threshold
+  require_outdated_website: true
+
+  # Skip businesses with no phone number (hard to contact)
+  require_phone: true
+
+  # Website score below this value is considered "outdated" (0–100)
+  website_score_threshold: 60
+
+
+# ============================================================
+# Website quality analyzer
+# ============================================================
+analyzer:
+  # Seconds to wait for a website to load before giving up
+  timeout: 15
+
+  # Score below this = website marked as outdated (should match filter above)
+  outdated_threshold: 60
+
+
+# ============================================================
+# Scraping behaviour
+# ============================================================
+scraping:
+  # Run Chrome in background (no visible window). Set true for servers.
+  headless: false
+
+  # Number of times to retry a failed HTTP request
+  max_retries: 3
+
+  # Maximum requests per minute for Yellow Pages / website checks
+  requests_per_minute: 10
+
+
+# ============================================================
+# Proxy rotation (optional)
+# ============================================================
+proxy:
+  # Set to true and populate proxy_file to enable rotation
+  enabled: false
+
+  # Path to a text file with one proxy per line (e.g. http://host:port)
+  proxy_file: config/proxies.txt
+
+
+# ============================================================
+# Google Sheets output
+# ============================================================
+sheets:
+  # Name of the tab inside your spreadsheet to write leads to
+  sheet_name: "Leads"

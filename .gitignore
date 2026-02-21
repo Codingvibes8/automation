@@ -1,0 +1,18 @@
+# Secrets — never commit these
+.env
+config/credentials.json
+config/proxies.txt
+
+# Logs
+logs/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/

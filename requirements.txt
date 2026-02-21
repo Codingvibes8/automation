@@ -1,0 +1,26 @@
+# ============================================================
+# Business Lead Scraper — Dependencies
+# Install with: pip install -r requirements.txt
+# ============================================================
+
+# --- HTTP & HTML parsing ---
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0              # Fast HTML/XML parser (bs4 backend)
+
+# --- Browser automation ---
+selenium>=4.15.0
+undetected-chromedriver>=3.5.3   # Patches Selenium to bypass bot detection
+
+# --- Google Sheets integration ---
+gspread>=6.0.0
+google-auth>=2.23.0
+google-auth-oauthlib>=1.1.0
+
+# --- Config & environment ---
+python-dotenv>=1.0.0    # Load .env into os.environ
+pyyaml>=6.0.1           # Parse config/config.yaml
+
+# --- Utility ---
+fake-useragent>=1.4.0   # Rotating User-Agent strings
+colorlog>=6.7.0         # Optional: coloured log output in terminal
