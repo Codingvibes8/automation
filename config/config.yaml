@@ -10,6 +10,7 @@ search:
     - electrician
     - general contractor
     - carpenter
+-   - solar installers
     - roofer
     - HVAC
     - painter
@@ -17,8 +18,8 @@ search:
   # Target cities/regions — SE England
   # 7 types × 3 locations = 21 queries × 5 results ≈ 100 businesses
   locations:
-    - "Brighton, England"
-    - "Surrey, England"
+    - "Manchester, England"
+    - "Leeds, England"
     - "Kent, England"
 
   # Google Maps: max cards per query (keep low to stay near 100 total)
